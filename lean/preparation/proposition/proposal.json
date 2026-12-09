@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Can Magyar and Martin's Theorem 1.2 be strengthened to $N_0=1$? For every positive integer $N$",
+      "id": "all-positive-sizes",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (MagyarMartinAllOrders.Vertex n)), 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $G=(V_1,V_2,V_3;E)$ be a balanced tripartite graph with $|V_i|=N$ for each $i$.",
+      "id": "balanced-vertex-domain",
+      "lean_fragment": "abbrev MagyarMartinAllOrders.Vertex (n : ℕ) := Fin 3 × Fin n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph is finite, simple and undirected, with three independent parts.",
+      "id": "simple-independent-parts",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (MagyarMartinAllOrders.Vertex n)), 0 < n →\n    (∀ u v, G.Adj u v → u.1 ≠ v.1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose every vertex has at least $\\lceil 2N/3\\rceil$ neighbors in each of the other two parts.",
+      "id": "each-other-part-degree",
+      "lean_fragment": "exact ∀ (v : MagyarMartinAllOrders.Vertex n) (j : Fin 3), v.1 ≠ j →\n    2 * n ≤ 3 * (Finset.univ.filter fun w : Fin n => G.Adj v (j, w)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A triangle factor is a collection of $N$ pairwise vertex-disjoint triangles covering all $3N$ vertices.",
+      "id": "spanning-triangle-factor",
+      "lean_fragment": "∃ F : Finset (Finset V), (∀ T ∈ F, G.IsNClique 3 T) ∧\n    (∀ v : V, ∃! T, T ∈ F ∧ v ∈ T)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $G$ have a triangle factor, or be isomorphic to $\\Gamma_3(t)$ for some odd positive integer $t$ with $N=3t$?",
+      "id": "factor-or-odd-blow-up",
+      "lean_fragment": "MagyarMartinAllOrders.HasTriangleFactor G ∨\n      ∃ t : ℕ, n = 3 * t ∧ t % 2 = 1 ∧\n        ∃ e : MagyarMartinAllOrders.Vertex n ≃ (Fin 3 × Fin 3 × Fin t),\n          ∀ u v, G.Adj u v ↔ MagyarMartinAllOrders.gammaAdj (e u) (e v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exceptional graph $\\Gamma_3(t)$ replaces each vertex $(i,j)$ of $\\Gamma_3$, with $i,j\\in\\{1,2,3\\}$, by an independent set of $t$ vertices. Between clusters $(i,j)$ and $(i',j')$, all possible edges are present exactly when\n\n$$i\\ne i'\\ \\land\\ \\bigl[(j\\ne j'\\ \\land\\ (j=1\\ \\lor\\ j'=1))\\ \\lor\\ (j=j'\\ \\land\\ j\\in\\{2,3\\})\\bigr].$$",
+      "id": "exceptional-adjacency",
+      "lean_fragment": "def MagyarMartinAllOrders.gammaAdj {t : ℕ}\n    (a b : Fin 3 × Fin 3 × Fin t) : Prop :=\n  a.1 ≠ b.1 ∧\n    ((a.2.1 ≠ b.2.1 ∧ (a.2.1 = 0 ∨ b.2.1 = 0)) ∨\n      (a.2.1 = b.2.1 ∧ a.2.1 ≠ 0))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5cd6b33a5654d73589f5acde82f6951b522201bb",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the all-sizes implication with exact finite degree counts, a spanning clique partition and an adjacency-preserving and reflecting isomorphism.",
+      "credit": "Csaba Magyar and Ryan R. Martin proved the sufficiently-large theorem and posed the all-sizes question. The fixed TrureTuring result resolves their separate Conjecture 5.1 by refutation.",
+      "motivation": "Section 5 asks whether the sharp partite degree bound and odd blow-up exception of the sufficiently-large theorem apply at every positive size.",
+      "statement": "Can Magyar and Martin's Theorem 1.2 be strengthened to $N_0=1$? For every positive integer $N$, let $G=(V_1,V_2,V_3;E)$ be a balanced tripartite graph with $|V_i|=N$ for each $i$. Suppose every vertex has at least $\\lceil 2N/3\\rceil$ neighbors in each of the other two parts. Must $G$ have a triangle factor, or be isomorphic to $\\Gamma_3(t)$ for some odd positive integer $t$ with $N=3t$?",
+      "title": "The tripartite Corrádi–Hajnal theorem for all part sizes (Magyar–Martin)"
+    },
+    "zh": {
+      "contribution": "Lean 形式化所有正整数部大小上的正向蕴含，用精确计数表达部间度数，以三顶点团的划分表达三角形因子，并用保留且反映邻接的双射表达例外图同构。",
+      "credit": "Csaba Magyar 与 Ryan R. Martin 证明了充分大规模的定理并提出任意规模的问题。固定的 TrureTuring 声明否证同篇论文中关于连续膨胀的猜想 5.1。",
+      "motivation": "论文第 5 节问定理 1.2 的部间度数条件及奇数倍膨胀例外能否推广到每一种正整数部大小。",
+      "statement": "Magyar 与 Martin 的定理 1.2 能否取 $N_0=1$？给定任意正整数 $N$，设 $G=(V_1,V_2,V_3;E)$ 为平衡三部图，且三部的大小均为 $N$，即各有 $|V_i|=N$。假设每个顶点在其余两部中各有至少 $\\lceil 2N/3\\rceil$ 个邻点。$G$ 是否必有三角形因子，或者存在正奇整数 $t$ 使 $N=3t$ 且 $G$ 同构于 $\\Gamma_3(t)$？",
+      "title": "任意部大小的三部图版 Corrádi–Hajnal 定理（Magyar–Martin）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-175136-7652-MagyarMartinTripartiteTriangleFactorsAllOrders",
+  "review_scope": {
+    "boundary_cases": "The size starts at one. The ceiling applies to every residue modulo three and the exceptional branch requires a positive odd clone count.",
+    "correspondence": {
+      "conclusion": "There is a spanning triangle partition or an isomorphism to Γ₃(t), where t is odd and positive and N = 3t.",
+      "correspondence": "The vertex product represents the equal parts. Natural cardinal arithmetic gives the ceiling threshold and the adjacency biconditional gives the exceptional isomorphism.",
+      "definitions": "Section 1.1 defines a triangle covering on page 2. Section 1.2 defines exact Γ₃ adjacency and uniform blow-ups on page 4.",
+      "hypotheses": "There are three independent vertex classes of equal positive size. Every vertex meets the degree threshold separately into each other class.",
+      "reviewer": "site-review-y1X7xUTqqhLLVm5Bx60RJbszpqVBDovnie-1AL8ZAMc",
+      "scope": "The question covers all positive sizes. The authors prove the sufficiently-large theorem and state consecutive blow-up descent separately as Conjecture 5.1.",
+      "source_statement": "The opening question of section 5 on printed and PDF page 21 asks for Theorem 1.2 with N₀ = 1. The theorem on page 2 supplies the premises and the disjunction."
+    },
+    "dependencies": "The target uses Mathlib simple graphs and cliques, finite sets, natural numbers and equivalences. The TrureTuring declaration pertains to Conjecture 5.1.",
+    "domains": "The part size and clone count are natural numbers. The graph is finite, undirected and simple with three independent fibers of equal size.",
+    "nonvacuity": "The full tripartite graph at every positive size meets the degree bound and admits a triangle factor grouped by the second coordinate.",
+    "preparer": "site-publication-5cd6b33a5654d73589f5acde82f6951b522201bb",
+    "reviewer": "site-review-y1X7xUTqqhLLVm5Bx60RJbszpqVBDovnie-1AL8ZAMc",
+    "source_sha256": "0cb9da0aef46feba46dd4f05f22bb9b89a90ffaea77a58fd1ad12d3d4817d2d2",
+    "target_digest": "04d9b3c7eb46fffec001fe3ed4a9853e66397d8288b1de3c4be3cce3e174b89f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Csaba Magyar",
+      "Ryan R. Martin"
+    ],
+    "locator": "arXiv:1605.06647v1, §5, opening paragraph (printed and PDF p. 21), asking for Theorem 1.2 (p. 2) with N₀ = 1. The exceptional graph is defined in §1.2 (p. 4).",
+    "path": "README.md",
+    "prior_credit": "Csaba Magyar and Ryan R. Martin proved Theorem 1.2 for all sufficiently large N and asked whether the same conclusion holds for every positive N. The fixed TrureTuring declaration refutes their separate Conjecture 5.1 with a witness of partite minimum degree 2, below the required 8 at its part size 11. The supplied records give no complete answer to the all-sizes question.",
+    "revision": "5cd6b33a5654d73589f5acde82f6951b522201bb",
+    "sha256": "0cb9da0aef46feba46dd4f05f22bb9b89a90ffaea77a58fd1ad12d3d4817d2d2"
+  },
+  "source_digest": "0cb9da0aef46feba46dd4f05f22bb9b89a90ffaea77a58fd1ad12d3d4817d2d2",
+  "sources": {
+    "README.md": {
+      "sha256": "0cb9da0aef46feba46dd4f05f22bb9b89a90ffaea77a58fd1ad12d3d4817d2d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Clique\n\nabbrev MagyarMartinAllOrders.Vertex (n : ℕ) := Fin 3 × Fin n\n\ndef MagyarMartinAllOrders.HasTriangleFactor {V : Type*} (G : SimpleGraph V) : Prop :=\n  ∃ F : Finset (Finset V), (∀ T ∈ F, G.IsNClique 3 T) ∧\n    (∀ v : V, ∃! T, T ∈ F ∧ v ∈ T)\n\ndef MagyarMartinAllOrders.HasPartiteDegreeBound {n : ℕ}\n    (G : SimpleGraph (MagyarMartinAllOrders.Vertex n)) : Prop := by\n  classical\n  exact ∀ (v : MagyarMartinAllOrders.Vertex n) (j : Fin 3), v.1 ≠ j →\n    2 * n ≤ 3 * (Finset.univ.filter fun w : Fin n => G.Adj v (j, w)).card\n\ndef MagyarMartinAllOrders.gammaAdj {t : ℕ}\n    (a b : Fin 3 × Fin 3 × Fin t) : Prop :=\n  a.1 ≠ b.1 ∧\n    ((a.2.1 ≠ b.2.1 ∧ (a.2.1 = 0 ∨ b.2.1 = 0)) ∨\n      (a.2.1 = b.2.1 ∧ a.2.1 ≠ 0))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (MagyarMartinAllOrders.Vertex n)), 0 < n →\n    (∀ u v, G.Adj u v → u.1 ≠ v.1) →\n    MagyarMartinAllOrders.HasPartiteDegreeBound G →\n    MagyarMartinAllOrders.HasTriangleFactor G ∨\n      ∃ t : ℕ, n = 3 * t ∧ t % 2 = 1 ∧\n        ∃ e : MagyarMartinAllOrders.Vertex n ≃ (Fin 3 × Fin 3 × Fin t),\n          ∀ u v, G.Adj u v ↔ MagyarMartinAllOrders.gammaAdj (e u) (e v)\n",
+    "state": "preparing",
+    "target_digest": "04d9b3c7eb46fffec001fe3ed4a9853e66397d8288b1de3c4be3cce3e174b89f"
+  },
+  "target_id": "proposition"
+}

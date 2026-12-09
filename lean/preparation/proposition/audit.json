@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size one is included by the positivity premise. The empty part size is excluded from the source question.",
+      "clause": "all-positive-sizes",
+      "conclusion": "The same factor-or-exception conclusion as in Theorem 1.2 is required at every positive size.",
+      "definitions": "The common size N of the source is n in Target. The graph domain varies with this size.",
+      "dependencies": "The quantifier uses the natural numbers, the vertex product defined in Target and Mathlib simple graphs.",
+      "hypotheses": "The premise 0 < n expresses N₀ = 1. Tripartiteness and the degree condition are further premises of the same implication.",
+      "nonvacuity": "At size one the full cross-part graph has all three edges and meets the premises, including the degree threshold of one.",
+      "quantifiers": "The outer binders range over every natural part size and every graph on the corresponding vertex product.",
+      "scope_and_credit": "This is the opening question of section 5 by Magyar and Martin. Their Theorem 1.2 establishes the conclusion for sufficiently large part sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 3 always gives exactly three labels. Fin 1 gives singleton parts, and positivity makes all parts nonempty.",
+      "clause": "balanced-vertex-domain",
+      "conclusion": "A relabelling transports triangle partitions and carries an exceptional graph isomorphism back by composition.",
+      "definitions": "Choose a bijection from each n-element part to Fin n. This relabels the graph on the product, with the first coordinate selecting the part.",
+      "dependencies": "The representation uses the finite index types Fin 3 and Fin n, with size n available on every fiber.",
+      "hypotheses": "The product gives three equal-sized fibers, and the separate adjacency premise makes them independent.",
+      "nonvacuity": "Joining all vertices whose first coordinates differ gives a balanced simple graph for every positive size and meets the degree bound.",
+      "quantifiers": "For every n the target allows all simple graphs on the finite vertex type with its three labeled fibers.",
+      "scope_and_credit": "Theorem 1.2 specifies three balanced vertex classes. The product is a labelling of these classes and places no further restriction on the graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first-coordinate comparison applies even for singleton parts. Loops are already ruled out by the simple graph type.",
+      "clause": "simple-independent-parts",
+      "conclusion": "Every triangle in such a graph uses one vertex from each part, giving the tripartite meaning of a triangle factor.",
+      "definitions": "SimpleGraph supplies irreflexive and symmetric adjacency, and the first-coordinate condition makes each fiber independent.",
+      "dependencies": "Mathlib SimpleGraph supplies the graph interface. The additional premise compares part labels supplied by the vertex product.",
+      "hypotheses": "The independence premise holds for each of the three equal parts in addition to the cross-part degree premise.",
+      "nonvacuity": "The full cross-part graph simultaneously satisfies this condition and has every possible neighbor in each other part.",
+      "quantifiers": "The adjacency implication ranges over every pair of vertices in the graph, including both orientations of each edge.",
+      "scope_and_credit": "Tripartiteness belongs to Theorem 1.2. The separate printed Conjecture 5.1 starts with an arbitrary graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to 3q, 3q + 1 or 3q + 2, the required counts are respectively 2q, 2q + 1 and 2q + 2.",
+      "clause": "each-other-part-degree",
+      "conclusion": "The degree comparison is a premise of the forward implication to a triangle factor or the specified odd blow-up.",
+      "definitions": "The filtered finite set enumerates exactly the neighbors of v with first coordinate j.",
+      "dependencies": "The definition uses finite enumeration and cardinality of each given fiber, with classical decidability for the adjacency filter.",
+      "hypotheses": "For integer degree d, the condition d ≥ ⌈2n/3⌉ is equivalent to 2n ≤ 3d because the denominator 3 is positive.",
+      "nonvacuity": "In the complete tripartite graph the tested count is n for every eligible pair, and 2n ≤ 3n.",
+      "quantifiers": "The test ranges over each vertex and separately over each part whose label differs from its own.",
+      "scope_and_credit": "Theorem 1.2 gives the 2N/3 bound into each other class. The Conjecture 5.1 witness has degree two at size eleven, where this bound requires eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the family consists of the one triple. An empty family cannot cover a nonempty graph.",
+      "clause": "spanning-triangle-factor",
+      "conclusion": "The partition has n triangles by counting vertices. Conversely n disjoint triangles on 3n vertices cover all vertices uniquely.",
+      "definitions": "IsNClique 3 means a three-element clique. Unique membership gives both spanning and pairwise vertex disjointness.",
+      "dependencies": "The definition uses Mathlib clique size, finite sets and the unique-existence quantifier over clique membership.",
+      "hypotheses": "The surrounding balanced vertex representation gives 3n vertices and each clique accounts for exactly three.",
+      "nonvacuity": "The complete tripartite graph has the required factor by grouping the three vertices of each fixed second coordinate.",
+      "quantifiers": "There is a finite family F of sets, every member is a three-clique, and every vertex belongs to exactly one member.",
+      "scope_and_credit": "Section 1.1 defines covering by disjoint triangles and Theorem 1.2 requires n such triangles. The Lean factor captures that spanning conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exception occurs as an allowed branch only for n congruent to three modulo six. Its first possible size is n = 3, with t = 1.",
+      "clause": "factor-or-odd-blow-up",
+      "conclusion": "Either the graph has a triangle factor or it is the paper’s Γ₃(N/3) up to a vertex relabelling.",
+      "definitions": "The bijection preserves and reflects edges. In the exception the column 2 and column 3 triangles force distinct part colors, and the neighbors of each column 1 cluster force their colors to agree by row.",
+      "dependencies": "The graph isomorphism is implemented by a finite vertex type equivalence together with the explicit gammaAdj predicate.",
+      "hypotheses": "The exception requires n = 3t and t odd. Positivity follows both from oddness and from n = 3t with n positive.",
+      "nonvacuity": "At size three the base Γ₃ has two neighbors in each other part per vertex and realizes the exceptional branch by the identity labelling.",
+      "quantifiers": "After the graph hypotheses, the second branch existentially chooses the clone count and bijection, then compares adjacency for every vertex pair.",
+      "scope_and_credit": "The two alternatives are those of Theorem 1.2 on page 2. The requirement at every positive size is the question on page 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The part inequality precludes edges within each part and within each cluster. The last two columns join same-column clusters across parts.",
+      "clause": "exceptional-adjacency",
+      "conclusion": "Eligible cluster pairs have all edges because the predicate ignores clone indices. Every other pair is nonadjacent.",
+      "definitions": "The coordinates are part, column and clone index. Paper columns 1, 2 and 3 correspond to Lean indices 0, 1 and 2.",
+      "dependencies": "The predicate uses only finite product coordinates and equality. Section 1.2 defines the base adjacency and replaces each base edge by a complete bipartite graph.",
+      "hypotheses": "Adjacency first requires different parts. Then it requires different columns with one first column, or equal columns belonging to the last two.",
+      "nonvacuity": "For t = 1 the construction is the nine-vertex Γ₃. At every positive t there are two neighbor clusters of size t in each other part.",
+      "quantifiers": "The predicate specifies adjacency for any pair of clone vertices and the isomorphism tests it on all vertex pairs.",
+      "scope_and_credit": "Magyar and Martin define Γₖ and uniform blow-ups on page 4. The Lean predicate specializes their rule at k = 3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fee3e73d6dc1512a9ebd9a096d581435a43ff993dd2c2ed8193c81538c3fcd36",
+  "repository": "lean4human/L4H-20261209-175136-7652-MagyarMartinTripartiteTriangleFactorsAllOrders",
+  "reviewer_operation": "site-review-y1X7xUTqqhLLVm5Bx60RJbszpqVBDovnie-1AL8ZAMc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchored clauses account for all positive sizes, the three equal independent parts, the degree into each other part, the spanning factor and the exact odd uniform blow-up alternative. The integer inequality gives the source threshold at every size. The explicit adjacency specializes the source definition after renumbering the columns, and the vertex bijection preserves and reflects it. The sufficiently-large theorem and the separate consecutive blow-up conjecture have their own scope and credit.",
+  "source_digest": "0cb9da0aef46feba46dd4f05f22bb9b89a90ffaea77a58fd1ad12d3d4817d2d2",
+  "target_id": "proposition"
+}
