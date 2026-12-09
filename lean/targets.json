@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175136-7652-MagyarMartinTripartiteTriangleFactorsAllOrders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Can Magyar and Martin's Theorem 1.2 be strengthened to $N_0=1$? For every positive integer $N$, let $G=(V_1,V_2,V_3;E)$ be a balanced tripartite graph with $|V_i|=N$ for each $i$. Suppose every vertex has at least $\\lceil 2N/3\\rceil$ neighbors in each of the other two parts. Must $G$ have a triangle factor, or be isomorphic to $\\Gamma_3(t)$ for some odd positive integer $t$ with $N=3t$?",
+          "title": "The tripartite Corrádi–Hajnal theorem for all part sizes (Magyar–Martin)",
+          "value": "The question asks whether the sharp tripartite degree condition, including its odd blow-up exception, suffices for a triangle factor at every part size."
+        },
+        "zh": {
+          "statement": "Magyar 与 Martin 的定理 1.2 能否取 $N_0=1$？给定任意正整数 $N$，设 $G=(V_1,V_2,V_3;E)$ 为平衡三部图，且三部的大小均为 $N$，即各有 $|V_i|=N$。假设每个顶点在其余两部中各有至少 $\\lceil 2N/3\\rceil$ 个邻点。$G$ 是否必有三角形因子，或者存在正奇整数 $t$ 使 $N=3t$ 且 $G$ 同构于 $\\Gamma_3(t)$？",
+          "title": "任意部大小的三部图版 Corrádi–Hajnal 定理（Magyar–Martin）",
+          "value": "本题问定理中的三部图度数阈值及其奇数倍膨胀例外，能否刻画任意正整数部大小下的三角形因子保证。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Csaba Magyar",
+          "Ryan R. Martin"
+        ],
+        "locator": "arXiv:1605.06647v1, §5, opening paragraph (printed and PDF p. 21), asking for Theorem 1.2 (p. 2) with N₀ = 1. The exceptional graph is defined in §1.2 (p. 4).",
+        "path": "README.md",
+        "prior_credit": "Csaba Magyar and Ryan R. Martin proved Theorem 1.2 for all sufficiently large N and asked whether the same conclusion holds for every positive N. The fixed TrureTuring declaration refutes their separate Conjecture 5.1 with a witness of partite minimum degree 2, below the required 8 at its part size 11. The supplied records give no complete answer to the all-sizes question.",
+        "revision": "5cd6b33a5654d73589f5acde82f6951b522201bb",
+        "sha256": "0cb9da0aef46feba46dd4f05f22bb9b89a90ffaea77a58fd1ad12d3d4817d2d2"
+      },
+      "state": "preparing",
+      "target_digest": "04d9b3c7eb46fffec001fe3ed4a9853e66397d8288b1de3c4be3cce3e174b89f"
+    }
+  }
 }
